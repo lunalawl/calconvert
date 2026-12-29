@@ -1,90 +1,82 @@
 <!doctype html>
 <html lang="en">
-<head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<title>calconvert</title>
-	<link rel="stylesheet" href="style.css" />
-</head>
-<body>
-	<header>
-		<div class="header-inner">
-			<h1>calconvert (ALPHA)</h1>
-			<div class="small">Convert calibration numbers between games & consoles</div>
-		</div>
-	</header>
-
-	<main class="container">
-		<div class="crt-toggle">
-			<label>CRT?</label>
-			<label class="switch">
-				<input type="checkbox" id="crtMode">
-				<span class="slider"></span>
-			</label>
-		</div>
-
-		<div id="inputSection">
-			<div class="row row-top">
-				<div>
-					<label for="srcConsole">Source Console</label>
-					<select id="srcConsole"></select>
-				</div>
-				<div>
-					<label for="srcGame">Source Game</label>
-					<select id="srcGame" disabled></select>
-				</div>
-			</div>
-
-			<div class="row" id="standardInputs">
-				<div>
-					<label for="audio">Audio offset</label>
-					<input id="audio" type="number" value="0" step="1" />
-				</div>
-				<div>
-					<label for="video">Video offset</label>
-					<input id="video" type="number" value="0" step="1" />
-				</div>
-			</div>
-			<div class="row" id="typeAVCompInputs" style="display:none;">
-				<div>
-					<label for="avoffset">A/V Offset</label>
-					<input id="avoffset" type="number" value="0" step="1" />
-				</div>
-				<div>
-					<label for="compensation">Input Offset</label>
-					<input id="compensation" type="number" value="0" step="1" />
-				</div>
-			</div>
-			<div class="row" id="typeCompInputs" style="display:none;">
-				<div>
-					<label for="typeCompin">Converting from this game is unsupported. Please use a game with two calibration numbers.</label>
-				</div>
-			</div>
-			<div class="row" id="typeNSintInputs" style="display:none;">
-				<div>
-					<label for="gemoffset">Gem Offset</label>
-					<input id="gemoffset" type="number" value="0" step="1" />
-				</div>
-				<div>
-					<label for="inputoffset">Input Offset</label>
-					<input id="inputoffset" type="number" value="0" step="1" />
-				</div>
-			</div>
-
-			
-		</div>
-
-		<div class="tabs" id="consoleTabs"></div>
-		<div id="panels"></div>
-	</main>
-
-	<footer>
-		<div class="header-inner">
-			<h1>Research by lunalawl</h1>
-			<div class="small">Site mostly by ChatGPT, if a human is looking to rebuild this I would greatly appreciate it! - <a href=https://github.com/lunalawl/calconvert> Source code (GitHub)</a></div>
-		</div>
-	</footer>
-
-	<script src="script.js"></script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>calconvert</title>
+        <link rel="stylesheet" href="third-party/bootstrap/css/bootstrap.css" />
+        <link rel="stylesheet" href="third-party/overpass/overpass.css" />
+        <style>
+            :root {
+                --bs-font-sans-serif: "Overpass"
+            }
+        </style>
+    </head>
+    <body data-bs-theme="dark">
+        <header class="navbar bg-body-tertiary">
+            <div class="container">
+                <span class="navbar-brand">calconvert</span>
+                <span>
+                    Convert calibration numbers between games & platforms
+                </span>
+            </div>
+        </header>
+        <div class="container mt-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <form class="mb-2" id="crt-form">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="crt-toggle" onchange="setCrtMode()">
+                            <label class="form-check-label" for="crt-toggle" >CRT Mode</label>
+                        </div>
+                    </form>
+                    <form class="row g-3 mb-3" id="source-form">
+                        <div class="col-lg-3">
+                            <label class="form-label">Platform</label>
+                            <select class="form-select" id="platform-select" onchange="selectPlatform()">
+                                <!-- filled by js --!>
+                            </select>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="form-label">Game</label>
+                            <select class="form-select" id="game-select" onchange="selectGame()">
+                                <!-- filled by js --!>
+                            </select>
+                        </div>
+                        <div class="col-lg-3" id="audio-offset-outer">
+                            <label class="form-label">Audio Offset</label>
+                            <input type="number" value="0" class="form-control" id="audio-offset" oninput="updateList()" />
+                        </div>
+                        <div class="col-lg-3" id="video-offset-outer">
+                            <label class="form-label">Video Offset</label>
+                            <input type="number" value="0" class="form-control" id="video-offset" oninput="updateList()"/>
+                        </div>
+                        <div class="col-lg-3" id="av-offset-outer">
+                            <label class="form-label">A/V Offset</label>
+                            <input type="number" value="0" class="form-control" id="av-offset" oninput="updateList()" />
+                        </div>
+                        <div class="col-lg-3" id="gem-offset-outer">
+                            <label class="form-label">Gem Offset</label>
+                            <input type="number" value="0" class="form-control" id="gem-offset" oninput="updateList()" />
+                        </div>
+                        <div class="col-lg-3" id="input-offset-outer">
+                            <label class="form-label">Input Offset</label>
+                            <input type="number" value="0" class="form-control" id="input-offset" oninput="updateList()"/>
+                        </div>
+                    </form>
+                    <ul class="nav nav-tabs mb-3" id="platform-list">
+                        <!-- filled by js --!>
+                    </ul>
+                    <ul class="list-group mb-3" id="game-list">
+                        <!-- filled by js --!>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container mb-3">
+            <div>research by <a href="https://bsky.app/profile/lunalawl.milohax.org">lunalawl</a>. code by <a href="https://dark.ski/">dark</a>. open source on <a href="https://github.com/lunalawl/calconvert">github</a>.</div>
+        </div>
+        <script src="third-party/bootstrap/js/bootstrap.js"></script>
+        <script src="script.js"></script>
+    </body>
 </html>
