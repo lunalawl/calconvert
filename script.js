@@ -62,7 +62,7 @@ const ZEROS = {
 		"Guitar Hero II/80s (Vanilla)": { audio: -16, video: 11, type: "comp" },
 		"Guitar Hero II/80s (Calibration Fix)": { audio: -16, video: 11, type: "normal"},
 		"Guitar Hero III: Legends of Rock": { audio: 17, video: 36, type: "comp" },
-		"Guitar Hero: Aerosmith": { audio: -19, video: 34, type: "normal"},
+		"Guitar Hero: Aerosmith": { audio: -4, video: 34, type: "normal"},
 		"Guitar Hero World Tour - Band Hero": { audio: -16, video: 29, type: "normal"}
 	},
 	"PS3": {
